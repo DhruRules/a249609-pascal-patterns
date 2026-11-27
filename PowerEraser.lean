@@ -17,7 +17,8 @@ private def cap (d m x : ℕ) := m * 2^d * (x+1)^d
 
 private lemma cap_bound {d m x c r k : ℕ} (hc : c ≤ m) (hr : r ≤ d) :
     c * r.choose k * x^(r-k) ≤ cap d m x := by
-  have h1 : r.choose k ≤ 2^d := (Nat.choose_le_two_pow r k).trans (by gcongr; norm_num)
+  have h1 : r.choose k ≤ 2^d :=
+    (Nat.choose_le_two_pow r k).trans (Nat.pow_le_pow_right (by decide : 0 < 2) hr)
   have h2 : x^(r-k) ≤ (x+1)^d := by
     calc
       _ ≤ (x+1)^(r-k) := by gcongr; omega

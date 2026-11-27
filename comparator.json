@@ -3,11 +3,14 @@
   "solution_module": "Solution",
   "theorem_names": [
     "PascalPatterns.all_patterns",
-    "PascalPatterns.every_first_witness"
+    "PascalPatterns.every_first_witness",
+    "PascalPatterns.bounded_patterns",
+    "PascalPatterns.record_liminf"
   ],
   "definition_names": [
     "PascalPatterns.bit",
-    "PascalPatterns.firstEven"
+    "PascalPatterns.firstEven",
+    "PascalPatterns.record"
   ],
   "permitted_axioms": [
     "propext",

@@ -12,5 +12,5 @@ name = "Challenge"
 
 [[lean_lib]]
 name = "Solution"
-roots = ["Solution", "FirstWitness", "SingleCarry", "ChooseExpansion", "PowerEraser", "Triangle", "DigitBlocks", "ColumnTwo"]
+roots = ["Solution", "FirstWitness", "SingleCarry", "ChooseExpansion", "PowerEraser", "Triangle", "DigitBlocks", "ColumnTwo", "RecordGrowth", "CompactCounting", "CompactLabels", "CompactEvaluation", "CompactFibers", "CompactSwitch", "CompactScales", "CompactExpansion", "CompactChoices", "CompactSubstitution", "CompactSizes", "CompactRows", "CompactRecords"]
 

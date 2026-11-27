@@ -1,6 +1,14 @@
-# Prescribed binary digit-sum parities in Pascal rows
+# Finite digit-sum patterns in Pascal rows and record growth for A249609
 
 For every finite word of bits, and every arithmetic progression of row indices with positive modulus, infinitely many rows of Pascal's triangle have the prescribed binary digit-sum parities in columns 1 through the length of the word.
+
+Let $M_{q,r}(X)$ be the largest value of A249609 among rows $n\le X$ with $n\equiv r\pmod q$. For every $q\ge1$, the project proves
+
+$$
+\liminf_{X\to\infty}\frac{M_{q,r}(X)}{\log\log X}\ \ge\ \frac{1}{4\log(1+\sqrt2)}.
+$$
+
+More precisely, every word of length $K\ge1$ already occurs at some row in the chosen progression satisfying $\log(n+2)\le100(q+3)\log 2\,(K+1)^6(1+\sqrt2)^{4K}$. All logarithms are natural. [Unconditional record theorem](CompactRecords.lean) · [Finite row bound](CompactRows.lean)
 
 Choosing odd binary weight through column (k-1) and even weight in column (k) shows that every positive integer occurs as the value of A249609 infinitely often in every progression. It follows that the sequence of record positions A249650 is infinite. The conjecture in A249609 that there are exactly five zero terms remains open in this work. [A249609](https://oeis.org/A249609) · [A249650](https://oeis.org/A249650)
 
@@ -8,7 +16,9 @@ Choosing odd binary weight through column (k-1) and even weight in column (k) sh
 
 The construction starts from a row in the chosen progression. For each target degree it expands the binomial columns as polynomials around that row. A finite pigeonhole argument supplies a scale for which all unwanted terms have even binary weight. Two shifted terms then share one binary position, only in the target degree. Their common set bit produces precisely one carry. This flips the target parity and preserves the lower degrees. Treating the target columns in increasing order realizes the entire word.
 
-The compared declarations in `Challenge.lean` define the bit and first-witness functions and state the two theorems independently of the proof library. `Solution.lean` proves the same statements. Run `lake build` and `lake env leanchecker -v Solution`. The registry configuration is in `comparator.json`.
+For the size bound, introduce two variables per column and choose whether their binary block positions have ratio $j$ or $j+1$. In degrees below $j$ the choice preserves the grouped coefficient weights. In degree $j$ it changes exactly one carry. Once the switches specify the requested word, every equality between distinct grouped positions excludes one linear equation in the $K$ labels. The difference of two monomial exponents has integer coordinates and total absolute value at most $2K$. Counting these differences gives positive labels at most $(1+\sqrt2)^{4K}$. The other factors in the binary length of the row cost a polynomial in $K$. [Simultaneous switch](CompactSwitch.lean) · [Counting](CompactCounting.lean) · [Label construction](CompactLabels.lean)
+
+The four compared theorems and the definitions of column parity, first witness and record are in `Challenge.lean`. The proofs are in `Solution.lean`. Run `lake build` and `lake env leanchecker -v Solution`. The registry configuration is in `comparator.json`.
 
 ## Sources and development
 

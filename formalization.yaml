@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: "Prescribed binary digit-sum parities in Pascal rows"
+  description: >-
+    Fix any finite list of parities for the numbers of binary ones in columns
+    1 through K of a Pascal row. Arbitrarily large rows realize this list in
+    any prescribed arithmetic progression. In particular, each positive integer
+    occurs infinitely often in each progression as the first positive column
+    whose binomial coefficient has even binary digit sum (OEIS A249609).
+  authors: ["DhruRules"]
+  responsible_maintainers: ["DhruRules"]
+  license: "Apache-2.0"
+classification:
+  arxiv: ["math.NT", "math.CO"]
+  msc2020: ["11A63", "11B65"]
+sources:
+  - title: "Finite binary digit-sum patterns and positive first witnesses in Pascal rows"
+    type: "original-proof"
+    relationship: "other"
+    note: "This repository presents the construction and its proof. The original-proof label records the source of this formalization. Bibliographic priority remains subject to review."
+  - title: "A249609 and the conjecture on Pascal rows with exclusively odd binary digit sums"
+    id: "https://oeis.org/A249609"
+    authors: ["Vladimir Shevelev"]
+    relationship: "background"
+  - title: "Linear independence of series related to the Thue–Morse sequence along powers"
+    id: "https://arxiv.org/abs/2312.06981"
+    authors: ["Michael Coons", "Yohei Tachiya"]
+    type: "paper"
+    relationship: "background"
+  - title: "The sum-of-digits function on arithmetic progressions"
+    id: "https://arxiv.org/abs/1909.08849"
+    authors: ["Lukas Spiegelhofer", "Thomas Stoll"]
+    type: "paper"
+    relationship: "background"
+  - title: "The subword complexity of polynomial subsequences of the Thue–Morse sequence"
+    id: "https://doi.org/10.5802/crmath.321"
+    authors: ["Zhao Shen"]
+    type: "paper"
+    relationship: "background"
+    note: "Lemma 5 preserves a finite tuple. Lemma 6 flips a target in a family with common positive leading coefficient and ordered penultimate coefficients. Pascal columns have different degrees."
+  - title: "On the subword complexity of Thue–Morse polynomial extractions"
+    id: "https://doi.org/10.1016/j.tcs.2007.10.015"
+    authors: ["Yossi Moshe"]
+    type: "paper"
+    relationship: "background"
+related_formalizations:
+  - title: "Formal Conjectures statement and definitions of OEIS A249609"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/2055e5adadae0b2e392365938faa82ef6f1464f0/FormalConjectures/OEIS/249609.lean"
+    relationship: "builds-on"
+    note: "The sequence definition agrees with the one in this submission. The five-exception conjecture remains open in this work."
+status:
+  scope: "Two unconditional theorems about finite patterns and the range of A249609."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+automation:
+  methods:
+    - method: "agent"
+      framework: "OpenAI Codex"
+      models: ["GPT-6"]
+      tool_setup: "Lean 4.33.1 with pinned Mathlib and kernel replay."
+      prompting_notes: "The maintainer selected the sequence, posed the questions and requested independent verification."
+  notes: "Codex developed the proof, wrote the Lean files and checked relevant literature."
+review:
+  status: "agent-reviewed"
+  reviewers: []
+  notes: "Lean kernel checks and an axiom audit were performed. Independent human mathematical review has not been recorded."
+fidelity:
+  divergences: >-
+    Column zero is omitted because its coefficient is always one. The modulus
+    is positive and every selected row has at least K positive columns. No
+    frequency estimate or classification of the zero terms is asserted.
+

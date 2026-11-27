@@ -37,7 +37,7 @@ sources:
     authors: ["Zhao Shen"]
     type: "paper"
     relationship: "background"
-    note: "Lemma 5 preserves a finite tuple. Lemma 6 flips a target in a family with common positive leading coefficient and ordered penultimate coefficients. Pascal columns have different degrees."
+    note: "The proof of Lemma 6 also preserves lower-degree polynomials: cases a and b separate every nonzero block and Lemma 2 cancels them in pairs. This gives another derivation of the qualitative result. The proof formalized here uses a distinct single-carry construction."
   - title: "On the subword complexity of Thue–Morse polynomial extractions"
     id: "https://doi.org/10.1016/j.tcs.2007.10.015"
     authors: ["Yossi Moshe"]
@@ -58,7 +58,7 @@ automation:
     - method: "agent"
       framework: "OpenAI Codex"
       models: ["GPT-6"]
-      tool_setup: "Lean 4.33.1 with pinned Mathlib and kernel replay."
+      tool_setup: "The construction was developed and kernel-replayed with Lean 4.33.1. The registry snapshot targets Lean 4.35.0-rc2."
       prompting_notes: "The maintainer selected the sequence, posed the questions and requested independent verification."
   notes: "Codex developed the proof, wrote the Lean files and checked relevant literature."
 review:

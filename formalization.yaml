@@ -10,8 +10,8 @@ project:
     A uniform upper bound on a realizing row gives a lower bound of
     1/(4 log(1+sqrt(2))) for the liminf of the record divided by log log X
     in every positive-modulus progression.
-  authors: ["DhruRules"]
-  responsible_maintainers: ["DhruRules"]
+  authors: ["Dhruvik Patel"]
+  responsible_maintainers: ["Dhruvik Patel"]
   license: "Apache-2.0"
 classification:
   arxiv: ["math.NT", "math.CO"]
